@@ -40,6 +40,7 @@ function deploy_test() {
     args+=(-e OPENLDAP_BOOTSTRAP_SUFFIX="dc=valkey,dc=io")
     args+=(-e OPENLDAP_BOOTSTRAP_ORGANIZATION="valkey")
     args+=(-e OPENLDAP_BOOTSTRAP_DATA_ROOT_PASSWORD_HASHED="hello")
+    args+=(-e OPENLDAP_BOOTSTRAP_CONFIG_ROOT_PASSWORD_HASHED="hello")
     tempfs="--tmpfs=/run:uid=911,gid=911,mode=0755"
     ;;
   redhat10)
