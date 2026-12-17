@@ -32,7 +32,7 @@ function deploy_test() {
   OS="${1:-redhat}"
   shift
   args=("${@}")
-  tempfs="--tmpfs /tmp --tmpfs /run --tmpfs /run/lock"
+  tempfs=(--tmpfs /tmp --tmpfs /run --tmpfs /run/lock)
   case "${OS}" in
   ldap)
     IMAGE="osixia/openldap:latest"
@@ -66,7 +66,7 @@ function deploy_test() {
     --platform linux/arm64 \
     -v $HOME/.config/anydbver/secret:/vagrant/secret:Z \
     -v $HOME/.cache/anydbver/data/nfs:/nfs:Z \
-    -d --cgroupns=host ${tempfs} \
+    -d --cgroupns=host ${tempfs[@]} \
     --network pmm-net \
     -v /sys/fs/cgroup:/sys/fs/cgroup \
     --privileged --cap-add NET_ADMIN --cap-add SYS_PTRACE --cap-add IPC_LOCK \
